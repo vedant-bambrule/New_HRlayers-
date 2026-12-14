@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "HRlayers Legal Risk Review",
+  "version": "0.1.0",
+  "description": "Scan Gmail drafts for legal landmines before they go out. Not legal advice.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://hrlayers.vercel.app/*"
+  ],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
