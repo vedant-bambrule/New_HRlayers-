@@ -2,8 +2,10 @@
 import { useState } from "react";
 
 const LABEL: Record<string, string> = {
-  free: "Free trial (3 reviews)", starter: "Starter ($19 / seat / month)",
-  team: "Team ($49 / seat / month)", enterprise: "Enterprise (custom)",
+  free: "Free trial (3 scans)",
+  starter: "Starter ($19 / seat / month)",
+  team: "Team ($49 / seat / month)",
+  enterprise: "Enterprise (custom)",
 };
 
 type Props = {
@@ -31,8 +33,13 @@ export default function BillingBox({
   const [err, setErr] = useState("");
 
   async function go(url: string, body?: object) {
-    setBusy(true); setErr("");
-    const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body ?? {}) });
+    setBusy(true);
+    setErr("");
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body ?? {}),
+    });
     const data = await res.json();
     setBusy(false);
     if (!res.ok) return setErr(data.error || "Something went wrong");
@@ -40,7 +47,8 @@ export default function BillingBox({
   }
 
   async function makeKey() {
-    setBusy(true); setErr("");
+    setBusy(true);
+    setErr("");
     const res = await fetch("/api/keys", { method: "POST" });
     const data = await res.json();
     setBusy(false);
@@ -49,28 +57,43 @@ export default function BillingBox({
   }
 
   return (
-    <div className="grid3" style={{ gridTemplateColumns: "1fr 1fr" }}>
+    <div className="grid2">
       {paymentStatus === "success" && (
-        <div className="notice" style={{ gridColumn: "1 / -1", background: "#eef7f1", borderColor: "#9fd3b4", color: "#14483a" }}>
+        <div className="notice success" style={{ gridColumn: "1 / -1", marginBottom: 0 }}>
           PayPal checkout returned. Your plan updates automatically once PayPal&apos;s webhook confirms activation (usually within seconds).
         </div>
       )}
       {paymentStatus === "cancelled" && (
-        <div className="notice" style={{ gridColumn: "1 / -1" }}>
+        <div className="notice" style={{ gridColumn: "1 / -1", marginBottom: 0 }}>
           PayPal checkout was cancelled. No changes were made to your plan.
         </div>
       )}
+
       <div className="card">
-        <h2 style={{ fontSize: 20 }}>Plan</h2>
-        <p>Current plan: <strong>{LABEL[plan] ?? plan}</strong></p>
-        <p className="muted" style={{ fontSize: 14 }}>
-          {limit === null
-            ? "Reviews: Unlimited"
-            : `Reviews used: ${used} of ${limit} (${Math.max(0, limit - used)} remaining)`}
+        <div className="row" style={{ justifyContent: "space-between", marginBottom: 10 }}>
+          <h2 style={{ fontSize: 19, margin: 0 }}>Subscription plan</h2>
+          <span className="tag cleared">{plan.toUpperCase()}</span>
+        </div>
+        <p style={{ margin: "0 0 6px" }}>
+          Current plan: <strong>{LABEL[plan] ?? plan}</strong>
         </p>
+        <p className="muted" style={{ fontSize: 13.5, margin: "0 0 14px" }}>
+          {limit === null
+            ? "Scans: Unlimited"
+            : `Scans used: ${used} of ${limit} (${Math.max(0, limit - used)} remaining)`}
+        </p>
+
         <label htmlFor="seats">Seats (review quota multiplier)</label>
-        <input id="seats" type="number" min={1} max={500} value={qty} onChange={(e) => setQty(Number(e.target.value))} />
-        <div className="row" style={{ marginTop: 12 }}>
+        <input
+          id="seats"
+          type="number"
+          min={1}
+          max={500}
+          value={qty}
+          onChange={(e) => setQty(Number(e.target.value))}
+        />
+
+        <div className="row" style={{ marginTop: 14 }}>
           <button
             className="btn"
             disabled={busy || plan === "starter"}
@@ -86,28 +109,50 @@ export default function BillingBox({
             {plan === "team" ? "Current: Team" : "Subscribe to Team"}
           </button>
         </div>
+
         {hasSubscription && (
-          <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>
+          <p className="muted" style={{ fontSize: 13, marginTop: 12, marginBottom: 0 }}>
             To switch or cancel an existing subscription without double-billing, manage it in PayPal first.
           </p>
         )}
-        <div className="row" style={{ marginTop: 12 }}>
-          <button className="btn ghost" disabled={busy} onClick={() => go("/api/billing/portal")}>Manage in PayPal</button>
-          <a className="btn ghost" href="mailto:hello@hrlayers.com">Enterprise (custom)</a>
+
+        <div className="row" style={{ marginTop: 14 }}>
+          <button className="btn ghost sm" disabled={busy} onClick={() => go("/api/billing/portal")}>
+            Manage in PayPal
+          </button>
+          <a className="btn ghost sm" href="mailto:hello@hrlayers.com">
+            Enterprise (custom)
+          </a>
         </div>
       </div>
+
       <div className="card">
-        <h2 style={{ fontSize: 20 }}>Gmail extension key</h2>
-        <p className="muted" style={{ fontSize: 14 }}>Paste this key into the extension the first time you scan. Generating a new key replaces the old one.</p>
-        <button className="btn" disabled={busy} onClick={makeKey}>{hasKey ? "Generate new key" : "Generate key"}</button>
+        <div className="row" style={{ justifyContent: "space-between", marginBottom: 10 }}>
+          <h2 style={{ fontSize: 19, margin: 0 }}>Gmail extension key</h2>
+          <span className={`tag ${hasKey ? "cleared" : ""}`}>{hasKey ? "Active" : "Not generated"}</span>
+        </div>
+        <p className="muted" style={{ fontSize: 13.5, marginTop: 0 }}>
+          Paste this key into the HRlayers Chrome extension the first time you scan in Gmail. Generating a new key replaces the previous one.
+        </p>
+        <button className="btn" disabled={busy} onClick={makeKey}>
+          {hasKey ? "Generate new key" : "Generate API key"}
+        </button>
         {key && (
-          <>
-            <p className="err" style={{ marginTop: 12 }}>Copy it now. It will not be shown again.</p>
-            <textarea readOnly value={key} style={{ minHeight: 60 }} onFocus={(e) => e.target.select()} />
-          </>
+          <div style={{ marginTop: 14 }}>
+            <div className="notice" style={{ marginBottom: 10 }}>
+              <strong>Copy this key now.</strong> For security, it will not be shown again.
+            </div>
+            <textarea
+              readOnly
+              value={key}
+              style={{ minHeight: 68, fontFamily: "ui-monospace, Menlo, monospace", fontSize: 13 }}
+              onFocus={(e) => e.target.select()}
+            />
+          </div>
         )}
       </div>
-      {err && <p className="err" style={{ gridColumn: "1 / -1" }}>{err}</p>}
+
+      {err && <p className="err" style={{ gridColumn: "1 / -1", margin: 0 }}>{err}</p>}
     </div>
   );
 }

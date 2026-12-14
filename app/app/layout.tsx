@@ -1,22 +1,23 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import NotLegalAdvice from "@/components/NotLegalAdvice";
+import BrandLogo from "@/components/BrandLogo";
 
 export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <nav className="nav">
-        <Link href="/app" className="logo">HRlayers</Link>
-        <div>
-          <Link href="/app">Memos</Link>
-          <Link href="/app/settings">Settings and billing</Link>
-          <a href="/auth/signout">Sign out</a>
+      <header className="nav no-print">
+        <div className="nav-inner">
+          <BrandLogo href="/app" />
+          <nav className="nav-links">
+            <Link href="/app">AI Draft Scanner</Link>
+            <Link href="/app/settings">Settings &amp; billing</Link>
+            <a className="btn ghost sm" href="/auth/signout">Sign out</a>
+          </nav>
         </div>
-      </nav>
-      <div className="wrap">
-        <NotLegalAdvice />
+      </header>
+      <main className="wrap">
         {children}
-      </div>
+      </main>
     </>
   );
 }

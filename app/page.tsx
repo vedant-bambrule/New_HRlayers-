@@ -1,118 +1,318 @@
 import Link from "next/link";
+import BrandLogo from "@/components/BrandLogo";
 import NotLegalAdvice from "@/components/NotLegalAdvice";
+import RoiCalculator from "@/components/RoiCalculator";
+import FaqSection from "@/components/FaqSection";
+
+const CHECKS = [
+  {
+    badge: "ADEA · ADA · PDA",
+    title: "Age, disability & pregnancy",
+    desc: "Flags references to age groups, medical conditions, treatments, or pregnancy in separation or PIP drafts.",
+  },
+  {
+    badge: "FMLA",
+    title: "Protected leave timing",
+    desc: "Catches mentions of medical, parental, or family leave that could suggest a leave-linked decision.",
+  },
+  {
+    badge: "Title VII · Retaliation",
+    title: "Retaliation & complaints",
+    desc: "Flags language linking discipline or termination to prior complaints, reports, or accommodations.",
+  },
+  {
+    badge: "Contract risk",
+    title: "Implied contract promises",
+    desc: "Detects guarantees of job security or permanent employment that undermine at-will status.",
+  },
+  {
+    badge: "Defensibility",
+    title: "Vague or biased wording",
+    desc: "Highlights subjective labels like \"bad attitude\" or personal insults that weaken performance records.",
+  },
+  {
+    badge: "COBRA · Final pay",
+    title: "Missing termination elements",
+    desc: "Checks termination drafts for specific incident dates, final paycheck language, and benefits notices.",
+  },
+];
 
 export default function Landing() {
   return (
     <>
-      <nav className="nav">
-        <span className="logo">HRlayers</span>
-        <div>
-          <a href="#pricing">Pricing</a>
-          <a href="#faq">FAQ</a>
-          <Link href="/login">Sign in</Link>
+      <div className="top-strip">
+        <span>First-review AI + US employment-law checks for HR letters, PIPs, and Gmail drafts</span>
+        <span className="strip-pill">3 free scans</span>
+      </div>
+
+      <header className="nav">
+        <div className="nav-inner">
+          <BrandLogo href="/" />
+          <nav className="nav-links">
+            <a href="#how">How it works</a>
+            <a href="#checks">What it checks</a>
+            <a href="#pricing">Pricing</a>
+            <a href="#faq">FAQ</a>
+            <Link href="/login">Sign in</Link>
+            <Link className="btn sm" href="/login" style={{ color: "#fff" }}>Start free trial</Link>
+          </nav>
         </div>
-      </nav>
+      </header>
 
       <div className="wrap">
-        <section className="hero">
-          <h1>Catch legal landmines in HR documents before they go out.</h1>
-          <p className="lead">
-            Termination letters, PIPs, and investigation reports often ship with one risky sentence. HRlayers scans
-            the wording, checks it against US employment-law risk rules, and shows a safer rewrite for each flag.
-            Your team signs off before the memo is marked cleared.
-          </p>
-          <div className="row">
-            <Link className="btn" href="/login">Start free trial (3 reviews)</Link>
-            <a className="btn ghost" href="#how">See how it works</a>
+        {/* Hero */}
+        <section className="hero-grid">
+          <div>
+            <span className="eyebrow">AI Wording Review + US Law Rules</span>
+            <h1 className="hero-title">A clearer first review for sensitive HR language.</h1>
+            <p className="hero-lead">
+              Termination letters, PIPs, and investigation reports often ship with one risky sentence. HRlayers scans
+              your draft in two stages, suggests safer rewrites, and logs named human sign-off before clearance.
+            </p>
+            <div className="row">
+              <Link className="btn" href="/login">Start free trial (3 reviews)</Link>
+              <a className="btn ghost" href="#how">See how it works</a>
+            </div>
+            <div className="trust-row">
+              <span>✓ 3 free scans included</span>
+              <span>✓ Web app + Gmail extension</span>
+              <span>✓ Audit trail &amp; sign-off</span>
+            </div>
+          </div>
+
+          <div className="mockup-card" aria-label="Sample HRlayers draft review preview">
+            <div className="mockup-bar">
+              <strong>Termination_Draft.txt</strong>
+              <span className="tag high">Score 49/100 · 2 Must Fix</span>
+            </div>
+            <div className="mockup-doc">
+              We are ending your employment effective Friday{" "}
+              <mark className="hi">after your complaint</mark> regarding team scheduling, as we move toward{" "}
+              <mark className="hi">younger employees</mark> who fit our new workflow.
+            </div>
+            <div className="flag high" style={{ margin: "0 0 10px" }}>
+              <div className="row" style={{ gap: 6, marginBottom: 6 }}>
+                <span className="tag high">HIGH</span>
+                <span className="tag">Must fix</span>
+                <span className="tag">Retaliation · Title VII</span>
+              </div>
+              <div style={{ fontSize: 13, color: "var(--muted)", marginBottom: 8 }}>
+                Linking termination timing to a prior complaint creates severe retaliation exposure. State dated performance facts instead.
+              </div>
+              <div className="mockup-rewrite">
+                <strong>Suggested rewrite:</strong> &ldquo;We are ending your employment effective [Date] based on documented missed deadlines on [Dates].&rdquo;
+              </div>
+            </div>
+            <div className="row" style={{ justifyContent: "space-between", fontSize: 12, color: "var(--muted)" }}>
+              <span>Sign-off blocked while Must Fix flags are open</span>
+              <span>Not legal advice</span>
+            </div>
           </div>
         </section>
 
+        {/* Comparison */}
         <section className="section">
-          <h2>Why this matters</h2>
-          <div className="grid3">
-            <div className="card">
-              <strong>Employment attorneys cost $300 to $500 an hour.</strong>
-              <p className="muted">Most HR memos never get a legal read. They ship with a grammar check.</p>
+          <div className="section-head">
+            <span className="eyebrow subtle">Why first review matters</span>
+            <h2>A clearer review before a sensitive HR draft is shared.</h2>
+            <p>Most HR memos never get an employment-law read—they go out with only a spellcheck.</p>
+          </div>
+
+          <div className="grid2">
+            <div className="card compare-card">
+              <div>
+                <div className="row" style={{ justifyContent: "space-between", marginBottom: 14 }}>
+                  <strong style={{ fontSize: 18 }}>Without first review</strong>
+                  <span className="tag high">High exposure</span>
+                </div>
+                <ul className="compare-list">
+                  <li><span style={{ color: "var(--red)" }}>●</span><span>Risky references to age, medical leave, or complaints slip into final emails.</span></li>
+                  <li><span style={{ color: "var(--red)" }}>●</span><span>Vague reasons like &ldquo;poor attitude&rdquo; without dates weaken your defense.</span></li>
+                  <li><span style={{ color: "var(--red)" }}>●</span><span>No record of who reviewed wording before the letter was delivered.</span></li>
+                </ul>
+              </div>
+              <div className="compare-footer risk">
+                <strong>Expensive bottleneck:</strong> $300–$500/hr outside counsel or unreviewed draft risk
+              </div>
             </div>
-            <div className="card">
-              <strong>One sentence can turn a routine exit into a claim.</strong>
-              <p className="muted">"Younger employees," a mention of leave, or a promise of job security can each support a claim.</p>
-            </div>
-            <div className="card">
-              <strong>Vague reasons are hard to defend.</strong>
-              <p className="muted">"Poor attitude" with no dates or metrics gives the other side room to argue pretext.</p>
+
+            <div className="card compare-card">
+              <div>
+                <div className="row" style={{ justifyContent: "space-between", marginBottom: 14 }}>
+                  <strong style={{ fontSize: 18 }}>With HRlayers</strong>
+                  <span className="tag cleared">Structured check</span>
+                </div>
+                <ul className="compare-list">
+                  <li><span style={{ color: "var(--brand)" }}>●</span><span>Two-stage scan combines AI wording review with deterministic US law rules.</span></li>
+                  <li><span style={{ color: "var(--brand)" }}>●</span><span>Verbatim quote highlighting paired with factual, job-related rewrites.</span></li>
+                  <li><span style={{ color: "var(--brand)" }}>●</span><span>Mandatory human sign-off and audit trail before any memo is marked cleared.</span></li>
+                </ul>
+              </div>
+              <div className="compare-footer safe">
+                <strong>Fast first pass:</strong> Clearer drafts in seconds before legal escalation
+              </div>
             </div>
           </div>
         </section>
+      </div>
 
+      {/* Dark Band */}
+      <section className="dark-band">
+        <div className="wrap" style={{ paddingTop: 0, paddingBottom: 0 }}>
+          <div className="section-head">
+            <span className="eyebrow" style={{ background: "#1b3326", borderColor: "#2d5540", color: "#9ee2bd" }}>
+              Human-in-the-loop architecture
+            </span>
+            <h2>The review layer between AI draft and final signoff.</h2>
+            <p>Every flag points to exact verbatim text and requires a named reviewer to resolve or explain exceptions.</p>
+          </div>
+          <div className="grid3">
+            <div className="dark-card">
+              <span className="icon-box">01</span>
+              <h3>Verbatim highlights only</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                AI findings are verified against exact document text—hallucinated quotes are automatically discarded.
+              </p>
+            </div>
+            <div className="dark-card">
+              <span className="icon-box">02</span>
+              <h3>Must-fix clearance gates</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                High-severity flags block clearance until rewritten or ignored with a 10+ character logged justification.
+              </p>
+            </div>
+            <div className="dark-card">
+              <span className="icon-box">03</span>
+              <h3>Printable audit record</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                Every scan, accepted rewrite, override reason, and sign-off timestamp is preserved in your audit log.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="wrap">
+        {/* 3-step workflow */}
         <section className="section" id="how">
-          <h2>How it works</h2>
+          <div className="section-head">
+            <span className="eyebrow subtle">How it works</span>
+            <h2>From draft to a more informed review.</h2>
+            <p>Three steps from raw draft to a cleared, audit-logged HR document.</p>
+          </div>
           <div className="grid3">
-            <div className="card"><strong>1. Paste the draft.</strong><p className="muted">Or scan it straight from Gmail with the HRlayers extension.</p></div>
-            <div className="card"><strong>2. Review in two stages.</strong><p className="muted">AI reads the wording. Then US law rules check for protected-class, leave, retaliation, and contract risk.</p></div>
-            <div className="card"><strong>3. Fix, then sign off.</strong><p className="muted">Accept rewrites or ignore with a reason. A named reviewer clears the memo once no must-fix flags remain.</p></div>
+            <div className="card step-card">
+              <span className="step-num">01</span>
+              <h3 style={{ margin: "4px 0 8px", fontSize: 18 }}>Paste or scan in Gmail</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                Drop your termination letter, PIP, or investigation report into the AI Draft Scanner—or scan directly from Gmail.
+              </p>
+            </div>
+            <div className="card step-card">
+              <span className="step-num">02</span>
+              <h3 style={{ margin: "4px 0 8px", fontSize: 18 }}>Review two-stage flags</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                Stage 1 checks tone and context with AI. Stage 2 runs deterministic US federal employment-law rules.
+              </p>
+            </div>
+            <div className="card step-card">
+              <span className="step-num">03</span>
+              <h3 style={{ margin: "4px 0 8px", fontSize: 18 }}>Fix &amp; sign off</h3>
+              <p className="muted" style={{ margin: 0, fontSize: 14 }}>
+                Accept safer rewrites in one click, document any override reasons, and record named human sign-off.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section className="section">
-          <h2>What it checks</h2>
+        {/* What it checks */}
+        <section className="section" id="checks" style={{ paddingTop: 16 }}>
+          <div className="section-head">
+            <span className="eyebrow subtle">Coverage</span>
+            <h2>A practical first review for HR drafts.</h2>
+            <p>Focused on the wording patterns that most often turn routine HR decisions into legal claims.</p>
+          </div>
           <div className="grid3">
-            <div className="card"><strong>Age, disability, and pregnancy language</strong><p className="muted">ADEA, ADA, Pregnancy Discrimination Act.</p></div>
-            <div className="card"><strong>Protected leave references</strong><p className="muted">FMLA and state leave laws.</p></div>
-            <div className="card"><strong>Retaliation timing</strong><p className="muted">Decisions linked to complaints or requests.</p></div>
-            <div className="card"><strong>Implied contract promises</strong><p className="muted">Security promises that can support contract claims.</p></div>
-            <div className="card"><strong>Biased and insulting wording</strong><p className="muted">Stereotypes and personal attacks that weaken defensibility.</p></div>
-            <div className="card"><strong>Missing elements</strong><p className="muted">Dates, final pay, and benefits or COBRA notices.</p></div>
+            {CHECKS.map((item) => (
+              <div className="card" key={item.title}>
+                <span className="tag" style={{ marginBottom: 10 }}>{item.badge}</span>
+                <h3 style={{ margin: "0 0 6px", fontSize: 17 }}>{item.title}</h3>
+                <p className="muted" style={{ margin: 0, fontSize: 14 }}>{item.desc}</p>
+              </div>
+            ))}
           </div>
         </section>
 
+        {/* Pricing + ROI */}
         <section className="section" id="pricing">
-          <h2>Pricing</h2>
+          <div className="section-head">
+            <span className="eyebrow subtle">Pricing</span>
+            <h2>Plans for an AI-assisted first review.</h2>
+            <p>Start with 3 free document scans. Upgrade anytime via PayPal when your team is ready.</p>
+          </div>
+
           <div className="grid3">
             <div className="card">
-              <strong>Starter</strong>
-              <div className="price">$19<span className="muted" style={{fontSize:16}}> / seat / month</span></div>
-              <p className="muted">30 reviews per seat per month. For small HR teams.</p>
-              <Link className="btn ghost" href="/login">Start Starter</Link>
+              <strong style={{ fontSize: 18 }}>Starter</strong>
+              <div className="price">$19<span className="muted" style={{ fontSize: 14, fontWeight: 500 }}> / seat / month</span></div>
+              <p className="muted" style={{ fontSize: 14 }}>30 reviews per seat per month. Ideal for solo HR leads and small teams.</p>
+              <Link className="btn ghost" href="/login" style={{ width: "100%" }}>Start Starter</Link>
             </div>
-            <div className="card">
-              <strong>Team</strong>
-              <div className="price">$49<span className="muted" style={{fontSize:16}}> / seat / month</span></div>
-              <p className="muted">Unlimited reviews. Audit trail and sign-off history for each memo.</p>
-              <Link className="btn" href="/login">Start Team</Link>
+
+            <div className="card pricing-popular">
+              <span className="popular-badge">MOST POPULAR</span>
+              <strong style={{ fontSize: 18 }}>Team</strong>
+              <div className="price">$49<span className="muted" style={{ fontSize: 14, fontWeight: 500 }}> / seat / month</span></div>
+              <p className="muted" style={{ fontSize: 14 }}>Unlimited reviews, Gmail extension access, and full sign-off audit trail.</p>
+              <Link className="btn" href="/login" style={{ width: "100%" }}>Start Team</Link>
             </div>
+
             <div className="card">
-              <strong>Enterprise</strong>
+              <strong style={{ fontSize: 18 }}>Enterprise</strong>
               <div className="price">Custom</div>
-              <p className="muted">Volume pricing, SSO, data-retention terms, and a dedicated onboarding call.</p>
-              <a className="btn ghost" href="mailto:hello@hrlayers.com">Contact us</a>
+              <p className="muted" style={{ fontSize: 14 }}>Volume pricing, custom data-retention terms, and dedicated onboarding.</p>
+              <a className="btn ghost" href="mailto:hello@hrlayers.com" style={{ width: "100%" }}>Contact us</a>
             </div>
           </div>
+
+          <RoiCalculator />
         </section>
 
-        <section className="section faq" id="faq">
-          <h2>FAQ</h2>
-          <h3>Is this legal advice?</h3>
-          <p className="muted">No. HRlayers flags risky wording and suggests rewrites. A human must review every flag. For legal questions, talk to a licensed employment attorney.</p>
-          <h3>Who decides if a memo is ready?</h3>
-          <p className="muted">A named person on your team. You cannot mark a memo cleared while a must-fix flag is open, and each sign-off is logged.</p>
-          <h3>Do you store our documents?</h3>
-          <p className="muted">Documents are stored in your account so you can edit and audit them. You can delete any memo at any time. Documents are sent to the AI model only to run the review.</p>
-          <h3>Which states are covered?</h3>
-          <p className="muted">The rule library covers US federal law. State-specific rules, such as final-pay timing, are flagged for counsel to confirm.</p>
+        {/* FAQ */}
+        <section className="section" id="faq">
+          <div className="section-head">
+            <span className="eyebrow subtle">FAQ</span>
+            <h2>Questions about HR draft review.</h2>
+            <p>Clear answers on how HRlayers works, data handling, and human sign-off.</p>
+          </div>
+          <FaqSection />
+        </section>
+
+        {/* Bottom CTA */}
+        <section className="section" style={{ paddingTop: 12 }}>
+          <div className="cta-banner">
+            <span className="eyebrow">Ready to scan</span>
+            <h2 style={{ fontSize: 32, margin: "0 0 10px" }}>Give sensitive HR drafts a more consistent first review.</h2>
+            <p className="muted" style={{ maxWidth: 520, margin: "0 auto 22px" }}>
+              Run your first 3 scans free in minutes—no credit card required.
+            </p>
+            <Link className="btn" href="/login">Start free trial (3 scans)</Link>
+          </div>
         </section>
 
         <NotLegalAdvice />
       </div>
 
       <footer>
-        <div className="wrap" style={{padding:0}}>
-          <p>© {new Date().getFullYear()} HRlayers. HRlayers is a review aid, not a law firm and not legal advice.</p>
-          <p className="row">
-            <Link href="/login">Sign in</Link>
-            <Link href="/privacy">Privacy</Link>
-            <Link href="/terms">Terms</Link>
-          </p>
+        <div className="wrap" style={{ padding: 0 }}>
+          <div className="row" style={{ justifyContent: "space-between" }}>
+            <p style={{ margin: 0 }}>© {new Date().getFullYear()} HRlayers. HRlayers is a review aid, not a law firm and not legal advice.</p>
+            <div className="row" style={{ gap: 18 }}>
+              <Link href="/login">Sign in</Link>
+              <Link href="/privacy">Privacy</Link>
+              <Link href="/terms">Terms</Link>
+            </div>
+          </div>
         </div>
       </footer>
     </>

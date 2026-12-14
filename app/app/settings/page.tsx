@@ -15,8 +15,11 @@ export default async function Settings({ searchParams }: { searchParams?: { paym
     getQuotaStatus(user!.id),
   ]);
   return (
-    <>
-      <h1>Settings and billing</h1>
+    <div style={{ maxWidth: 900, margin: "12px auto 0" }}>
+      <div className="scanner-head">
+        <h1>Settings &amp; billing</h1>
+        <p>Manage your subscription plan, review quota, and Gmail extension API key.</p>
+      </div>
       <BillingBox
         plan={p?.plan ?? "free"}
         seats={p?.seats ?? 1}
@@ -26,6 +29,6 @@ export default async function Settings({ searchParams }: { searchParams?: { paym
         limit={quota.limit}
         paymentStatus={searchParams?.payment ?? null}
       />
-    </>
+    </div>
   );
 }
